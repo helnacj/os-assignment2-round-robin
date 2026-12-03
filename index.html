@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Round Robin Scheduling Visualizer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="eyebrow">OPERATING SYSTEMS • SDG PRACTICAL</div>
+      <h1>Round Robin <span>Scheduling</span></h1>
+      <p>Interactive CPU scheduling simulator with live Gantt charts, performance metrics and quantum comparison.</p>
+      <div class="hero-tags"><span>SDG 6</span><span>SDG 11</span><span>SDG 12</span><span>SDG 13</span></div>
+    </header>
+
+    <main>
+      <section class="panel controls-panel">
+        <div class="section-heading">
+          <div><span class="step">01</span><h2>Simulation setup</h2></div>
+          <button class="ghost-btn" id="resetBtn">↺ Reset defaults</button>
+        </div>
+
+        <div class="mode-row">
+          <button class="mode-btn active" data-mode="basic">Activity 1 · No overhead</button>
+          <button class="mode-btn" data-mode="overhead">Activity 2 · With overhead</button>
+        </div>
+
+        <div class="settings-grid">
+          <label>Time quantum (ms)<input type="number" id="quantum" min="1" value="2"></label>
+          <label>Context switch overhead (ms)<input type="number" id="overhead" min="0" value="0" disabled></label>
+          <label>Comparison quantum (ms)<input type="number" id="compareQuantum" min="1" value="3"></label>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Process</th><th>Service / task</th><th>Arrival (ms)</th><th>Burst (ms)</th></tr></thead>
+            <tbody id="processRows"></tbody>
+          </table>
+        </div>
+        <div class="button-row">
+          <button class="primary-btn" id="runBtn">▶ Run simulation</button>
+          <button class="secondary-btn" id="compareBtn">⇄ Compare quantum</button>
+        </div>
+        <p class="hint" id="modeHint">Activity 1: municipal sustainability services. Default quantum = 2 ms.</p>
+      </section>
+
+      <section class="panel results-panel">
+        <div class="section-heading"><div><span class="step">02</span><h2>Execution timeline</h2></div><span class="live-pill">● LIVE OUTPUT</span></div>
+        <div id="gantt" class="gantt"><div class="empty-state">Run the simulation to generate the Gantt chart.</div></div>
+        <div id="timelineLabels" class="timeline-labels"></div>
+        <div class="legend"><span><i class="process-dot"></i> Process execution</span><span><i class="switch-dot"></i> Context switch</span></div>
+      </section>
+
+      <section class="metrics-grid" id="metrics">
+        <article class="metric-card"><span>Average turnaround</span><strong id="avgTat">—</strong><small>milliseconds</small></article>
+        <article class="metric-card"><span>Average waiting</span><strong id="avgWait">—</strong><small>milliseconds</small></article>
+        <article class="metric-card"><span>Context switches</span><strong id="switchCount">—</strong><small>process changes</small></article>
+        <article class="metric-card"><span>CPU efficiency</span><strong id="efficiency">—</strong><small>useful CPU time / total time</small></article>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><div><span class="step">03</span><h2>Process performance</h2></div></div>
+        <div class="table-wrap">
+          <table class="result-table">
+            <thead><tr><th>Process</th><th>Completion</th><th>Turnaround</th><th>Waiting</th><th>Response</th></tr></thead>
+            <tbody id="resultRows"><tr><td colspan="5" class="muted">No results yet.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel comparison-panel">
+        <div class="section-heading"><div><span class="step">04</span><h2>Quantum comparison</h2></div></div>
+        <div id="comparisonOutput" class="comparison-empty">Select “Compare quantum” to compare both runs.</div>
+      </section>
+      <footer>Round Robin CPU Scheduler · Educational visualizer · All times are in milliseconds</footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
